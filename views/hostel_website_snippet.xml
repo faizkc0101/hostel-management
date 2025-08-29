@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <template id="latest_room_single_view" name="Latest Rooms single view">
+        <t t-call="website.layout">
+            <h3 class="text-center m-4">Hostel Room details</h3>
+            <div class="container">
+                <div class="row">
+                    <div class="col-3 mb-3">
+
+                        <img t-if="room_view.image" t-att-src="image_data_uri(room_view.image)"
+                             style="height:500px;width:300px;" alt="Logo"/>
+                    </div>
+                    <div class="col-4  ">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Room Number</th>
+                                    <th scope="col" t-esc="room_view.number"/>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="col">Room Fee</th>
+                                    <th t-esc="room_view.fee"/>
+
+                                </tr>
+                                <tr>
+                                    <th>Totel Rent</th>
+                                    <td scope="col" t-esc="room_view.room_rent"/>
+
+                                </tr>
+                                <tr>
+                                    <th>Type</th>
+                                    <td t-esc="room_view.room_type"/>
+                                </tr>
+                                <tr>
+                                    <th>Number Of Bed</th>
+                                    <td t-esc="room_view.number_of_bed"/>
+                                </tr>
+                                <tr>
+                                    <th>Room State</th>
+                                    <td t-esc="room_view.state"/>
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+                    </div>
+                    <div class="col-5 ">
+                        <div class="container ">
+                            <div class="row">
+                                <div class="col-6">
+                                    <p class="text-bg-info text-center">Facilities</p>
+                                    <div class="card bg-light">
+                                        <ul class="list-group list-group-flush">
+                                            <t t-if="not facilities">
+                                                <p class="text-center">no facilities available</p>
+                                            </t>
+                                            <t t-foreach="facilities" t-as="rec">
+                                                <li class="list-group-item" t-esc="rec.name"/>
+                                            </t>
+                                        </ul>
+                                    </div>
+
+                                </div>
+                                <div class="col-6">
+                                    <p class="text-bg-info text-center">Students</p>
+
+                                    <div class="card bg-light">
+                                        <ul class="list-group list-group-flush">
+                                            <t t-if="not facilities">
+                                                <p class="text-center">emty</p>
+                                            </t>
+                                            <t t-foreach="student" t-as="rec">
+                                                <li class="list-group-item" t-esc="rec.name"/>
+                                            </t>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="room_cards_snippet" name="Latest Rooms Snippet">
+        <section class="container my-5 ">
+
+            <div class="snippet_class p-3 m-3">
+                <h1>Latest Hostel Rooms</h1>
+
+
+                <div>
+                    <link rel="stylesheet"
+                          href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
+                    <div class="container">
+                        <div id="productSlider" class="carousel slide bg-info-subtle">
+                            <div class="carousel-inner p-5 m-5 ">
+
+                                <div class="item active p-5 m-5" id="room_cards_container">
+                                </div>
+
+                                <div class="item p-5 m-5" id="room_cards_container_one">
+                                </div>
+
+                            </div>
+                            <a class="left carousel-control" href="#productSlider" data-slide="prev">
+                                <span class="glyphicon glyphicon-chevron-left"></span>
+                            </a>
+                            <a class="right carousel-control" href="#productSlider" data-slide="next">
+                                <span class="glyphicon glyphicon-chevron-right"></span>
+                            </a>
+                        </div>
+                    </div>
+                    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+                    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippet_room_category" inherit_id="website.snippets" name="Room Snippet Category">
+        <xpath expr="//snippets[@id='snippet_groups']" position="inside">
+            <t t-snippet="hostel_management.room_cards_snippet"
+               t-thumbnail="/hostel_management/static/src/img/car.png"/>
+        </xpath>
+    </template>
+
+</odoo>
+

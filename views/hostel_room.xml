@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <!--    hostel search and filter start-->
+
+    <record id="hostel_view_search_room" model="ir.ui.view">
+        <field name="name">hostel.room.search</field>
+        <field name="model">hostel.room</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="room_type"/>
+                <filter name="available_room" string="available"
+                        domain="['|',('state','=','empty'),('state','=','partial')]"/>
+                <group string="Group byy">
+                    <filter string="Number Of Bed" name="bed_room" context="{'group_by':'number_of_bed'}"/>
+                    <filter string="Room type" name="room_type" context="{'group_by':'room_type'}"/>
+                    <filter string="Room state" name="room_state" context="{'group_by':'state'}"/>
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+    <!--    hostel search and filter end-->
+    <!--hostel room list view start-->
+
+    <record id="hostel_room_list_view" model="ir.ui.view">
+        <field name="name">hostel room list view</field>
+        <field name="model">hostel.room</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="room_type" string="Room Type"/>
+                <field name="number" string="Room Number"/>
+                <field name="number_of_bed" string="Number Of Bed"/>
+                <field name="state"/>
+                <field name="fee" string="Room Rent"/>
+                <field name="counts" string="Alot"/>
+
+            </list>
+        </field>
+    </record>
+    <!--    hostel room list view end-->
+
+    <!--hostel room form view start-->
+
+    <record id="hostel_room_from_view" model="ir.ui.view">
+        <field name="name">hostel room from view</field>
+        <field name="model">hostel.room</field>
+        <field name="arch" type="xml">
+
+            <form>
+                <header>
+                    <button name="create_invoice" type="object" string="Create Invoice" class="oe_highlight" groups="hostel_management.hostel_management_warden_group"/>
+                    <field name="state" widget="statusbar" options='{"clickable":"1"}'/>
+                </header>
+                <group>
+
+                </group>
+                <sheet>
+
+                    <group>
+                        <group>
+
+                            <field name="number"/>
+                            <field name="room_type"/>
+                            <field name="number_of_bed"/>
+                            <field name="counts"/>
+                            <field name="company_id"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group>
+                            <field name="facilities_ids" widget="many2many_tags"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="fee" widget="monetary"/>
+                            <field name="room_rent" string="Total Room Rent"/>
+                            <field name="pending_amount" readonly="1"/>
+                            <field name="image" widget="image"/>
+                        </group>
+                    </group>
+
+
+                    <notebook>
+                        <page string="students">
+                            <field name="student_id">
+                                <list>
+                                <field name="name"/>
+                                <field name="number"/>
+                                <field name="email"/>
+                                <field name="invoice_status"/>
+                                <field name="invoice_count"/>
+                            </list>
+
+                            </field>
+
+                        </page>
+                    </notebook>
+
+
+                </sheet>
+                <chatter/>
+
+            </form>
+        </field>
+    </record>
+
+    <!--        hostel room action strat-->
+
+    <record id="hostel_room_action" model="ir.actions.act_window">
+        <field name="context">{'search_default_available_room': 1}</field>
+        <field name="name">hostel room</field>
+        <field name="res_model">hostel.room</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p>Create new data</p>
+        </field>
+    </record>
+    <!--    hostel room action end-->
+
+
+</odoo>

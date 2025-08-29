@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_report_Pdf_student" model="ir.actions.report">
+        <field name="name">My PDF student</field>
+        <field name="model">hostel.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hostel_management.student_report_card_id</field>
+        <field name="report_file">hostel_management.student_report_card_id</field>
+        <field name="print_report_name">'student report'</field>
+        <field name="binding_model_id" ref="model_hostel_student"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+    <template id="student_report_card_id">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 style="width:500px; margin: 0 auto;
+                                background: LightGray;
+                                text-align: center;">Student Report
+                    </h2>
+
+                    <t t-if="records[0]['name'] and all(d['name'] == records[0]['name'] for d in records)">
+                        <h3>name:
+                            <t t-esc="records[0]['name']"/>
+                        </h3>
+                    </t>
+                    <t t-if="all(d['number'] == records[0]['number'] for d in records)">
+                        <p>Room:
+                            <t t-esc="records[0]['number']"/>
+                        </p>
+                    </t>
+
+
+                    <table
+                            class="table table-sm">
+                        <thead style="border: 1px solid black  background: lightgray;">
+                            <tr style="border: 1px solid black">
+                                <th style="border: 1px solid black">SL.NO</th>
+                                <t t-if="not all(d['name']==records[0]['name']for d in records)">
+                                    <th style="border: 1px solid black">Name</th>
+                                </t>
+                                <th style="border: 1px solid black">Pending amount</th>
+                                <t t-if="not all(d['number'] == records[0]['number'] for d in records)">
+                                    <th style="border: 1px solid black">Room</th>
+
+                                </t>
+
+
+                                <th style="border: 1px solid black">invoice status</th>
+                            </tr>
+                        </thead>
+                        <tbody style="border: 1px solid black">
+                            <t t-set="i" t-value="1"/>
+                            <t t-foreach="records" t-as="rec">
+                                <tr style="border: 1px solid black">
+                                    <td style="border: 1px solid black">
+                                        <span t-esc="i"/>
+                                        <t t-set="i" t-value="i+1"/>
+                                    </td>
+                                    <t t-if="len(records) != 1">
+                                        <td style="border: 1px solid black">
+                                            <t t-esc="rec['name']"/>
+                                        </td>
+                                    </t>
+
+                                    <td style="border: 1px solid black">
+                                        <t t-esc="rec['total']"/>
+                                    </td>
+
+
+                                    <t t-if="not all(d['number'] == records[0]['number'] for d in records)">
+                                        <td>
+                                            <t t-esc="rec['number']"/>
+                                        </td>
+                                    </t>
+                                    <td style="border: 1px solid black">
+                                        <t t-esc="rec['status']"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>
+
+
+

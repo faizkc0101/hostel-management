@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hostel_data_tv" model="hostel.facilities">
+        <field name="name">TV</field>
+        <field name="charge">10</field>
+    </record>
+        <record id="hostel_data_ac" model="hostel.facilities">
+        <field name="name">AC</field>
+        <field name="charge">50</field>
+    </record>
+        <record id="hostel_data_wifi" model="hostel.facilities">
+        <field name="name">WIFI</field>
+        <field name="charge">20</field>
+    </record>
+</odoo>

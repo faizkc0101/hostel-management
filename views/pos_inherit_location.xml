@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.website.inherit</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Point Of Sale" string="Point Of Sale" name="point_of_sale">
+                    <block title="location" name="new_hiring_setting_container_location">
+                        <setting class="" id="product_location" string="product location" help="">
+                            <group>
+                                <field name="location_ids" widget="many2many_tags" class="text-center"/>
+                            </group>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

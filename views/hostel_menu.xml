@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <menuitem id="hostel_management_root" name="Hostel management"/>
+
+    <menuitem id="hostel_management_menu" name="Hostel" parent="hostel_management_root"/>
+
+    <menuitem id="hostel_room_sub" name="Room" parent="hostel_management_menu" action="hostel_room_action" />
+
+    <menuitem id="hostel_student_menu" name="Student" parent="hostel_management_root"/>
+
+    <menuitem id="hostel_student_sub_menu" name="Student" parent="hostel_student_menu" action="hostel_student_action"/>
+
+    <menuitem id="hostel_configuration_menu" name="Configuration" parent="hostel_management_root"/>
+
+    <menuitem id="hostel_facilities" name="Facilities" parent="hostel_configuration_menu" action="hostel_facilities_action"/>
+    <menuitem id="hostel_leave_menu" name="Leave" parent="hostel_configuration_menu" action="hostel_leave_action"/>
+    <menuitem id="hostel_cleaning_menu" name="Cleaning service" parent="hostel_configuration_menu" action="hostel_management.hostel_cleaning_service_action" />
+
+    <menuitem id="hostel_report_main_menu" name="Report" parent="hostel_management_root"/>
+
+    <menuitem id="hostel_student_report" name="Student report" parent="hostel_report_main_menu" action="action_student_report"/>
+    <menuitem id="hostel_student_leave_request_report" name="leave request report" parent="hostel_report_main_menu" action="action_leave_request_report"/>
+
+</odoo>

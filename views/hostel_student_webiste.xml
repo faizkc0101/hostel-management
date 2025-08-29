@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--main template for webiste student form-->
+    <template id="online_student_form">
+        <t t-call="website.layout">
+            <div class="container p-5 custom_form">
+                <h3>Hostel Student form</h3>
+
+                <form role="form" method="post" action="/create/student-thanks" class="new">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="row p-5">
+
+                        <div class="col-6">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Student Name</label>
+                                <input name="name" type="text" class="form-control" id="name" placeholder="Name"
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label for="dob" class="form-label">Date Of birth</label>
+                                <input type="date" class="form-control" id="dob" name="dob"
+                                       placeholder="Date of birth"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="age" class="form-label">age</label>
+                                <input type="text" class="form-control" id="age" name="age" t-att-value='age'/>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email</label>
+                                <input name="email" type="email" class="form-control" id="email" placeholder="Email"/>
+                            </div>
+
+                            <div class="form-group  mt-3">
+                                <label for="age" class="form-label">Room number</label>
+                                <select class="form-select" name="room_id" id="room_id">
+                                    <option value="">Select room</option>
+                                    <t t-foreach="room" t-as="r">
+                                        <option t-att-value="r.id">
+                                            <t t-esc="r.number"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group  mt-3">
+                                <label for="age" class="form-label">Country</label>
+                                <select class="form-select" name="country_id" id="country_id">
+                                    <option value="">Select country</option>
+                                    <t t-foreach="country" t-as="c">
+                                        <option t-att-value="c.id">
+                                            <t t-esc="c.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class="form-group  mt-3">
+                                <label for="age" class="form-label">state</label>
+                                <select class="form-select" name="state_id" id="state_id">
+                                    <option value="">Select state</option>
+                                    <t t-foreach="state" t-as="s">
+                                        <option t-att-value="s.id">
+                                            <t t-esc="s.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+
+                                <div class="form-group">
+                                    <label for="city" class="form-label">city</label>
+                                    <input name="city" type="text" class="form-control" id="city" placeholder=" city"/>
+                                </div>
+                                <div class="form-group">
+                                    <label for="street_1" class="form-label">street 1</label>
+                                    <input name="street_1" type="text" class="form-control" id="street_1"
+                                           placeholder="street 1"/>
+                                </div>
+                                <div class="form-group">
+                                    <label for="street_2" class="form-label">street 2</label>
+                                    <input name="street_2" type="text" class="form-control" id="street_2"
+                                           placeholder="street 2 "/>
+                                </div>
+                                <div class="form-group">
+                                    <label for="zip_code" class="form-label">zip code</label>
+                                    <input name="zip_code" type="text" class="form-control" id="zip_code"
+                                           placeholder="zip code"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="button">
+                        <button type="submit" class="btn  btn-primary submit">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <!--    &lt;!&ndash;    thank page&ndash;&gt;-->
+    <!--    <record id="student_thanks_page" model="website.page">-->
+    <!--        <field name="name">Student Thanks</field>-->
+    <!--        <field name="type">qweb</field>-->
+    <!--        <field name="url">/student-thanks</field>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <t t-call="website.layout">-->
+    <!--                <div class="container ">-->
+    <!--                    <div class="mt-5 bg-">-->
+    <!--                        <h1 class="text-center mt-5 text-success">Thank You!</h1>-->
+    <!--                        <p class="text-center m-5">-->
+    <!--                            Your student registration has-->
+    <!--                            <br/>-->
+    <!--                            been successfully completed!-->
+    <!--                        </p>-->
+    <!--                    </div>-->
+    <!--                </div>-->
+    <!--                <div>-->
+    <!--                </div>-->
+    <!--            </t>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <template id="student_thanks_page_signup">
+        <t t-call="website.layout">
+            <div class="container-fluid ">
+                <div class="mt-5">
+                    <h1 class="text-center mt-5 text-success">Thank You!</h1>
+                    <p class="text-center m-5">
+                        Your student registration has
+                        <br/>
+                        been successfully completed!
+                    </p>
+                    <div>
+                                <!-- Bootstrap CSS -->
+                                <link rel="stylesheet"
+                                      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
+
+                                <!-- Simple Product Slider -->
+                                <div class="container-fluid ">
+                                    <h1 class="text-center">Product Slider</h1>
+
+                                    <!-- Carousel -->
+                                    <div id="productSlider" class="carousel slide bg-danger" >
+                                        <div class="carousel-inner p-5 m-5 ">
+
+                                            <!-- Slide 1 -->
+                                            <div class="item active p-5 m-5">
+                                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                                    <a href="#">
+                                                        <img src="https://via.placeholder.com/200"
+                                                             class="img-responsive product-img"/>
+                                                    </a>
+                                                    <div class="product-info">
+                                                        <h4>1 MAYORAL SUKNJA</h4>
+                                                        <h5>200,00 TK</h5>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                                    <a href="#">
+                                                        <img src="https://via.placeholder.com/200"
+                                                             class="img-responsive product-img"/>
+                                                    </a>
+                                                    <div class="product-info">
+                                                        <h4> 2 MAYORAL KOŠULJA</h4>
+                                                        <h5>800 TK</h5>
+                                                    </div>
+                                                </div>
+                                                 <div class="col-xs-12 col-sm-6 col-md-3">
+                                                    <a href="#">
+                                                        <img src="https://via.placeholder.com/200"
+                                                             class="img-responsive product-img"/>
+                                                    </a>
+                                                    <div class="product-info">
+                                                        <h4> 2 MAYORAL KOŠULJA</h4>
+                                                        <h5>800 TK</h5>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                                    <a href="#">
+                                                        <img src="https://via.placeholder.com/200"
+                                                             class="img-responsive product-img"/>
+                                                    </a>
+                                                    <div class="product-info">
+                                                        <h4> 3 PANTALONE TERI 2</h4>
+                                                        <h5>4000,00 TK</h5>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                                    <a href="#">
+                                                        <img src="https://via.placeholder.com/200"
+                                                             class="img-responsive product-img"/>
+                                                    </a>
+                                                    <div class="product-info">
+                                                        <h4> 4 CVETNA HALJINA</h4>
+                                                        <h5>4000,00 RSD</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Slide 2 -->
+                                            <div class="item">
+                                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                                    <a href="#">
+                                                        <img src="https://via.placeholder.com/200"
+                                                             class="img-responsive product-img"/>
+                                                    </a>
+                                                    <div class="product-info">
+                                                        <h4> 5 MAJICA FOTO</h4>
+                                                        <h5>40,00 TK</h5>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-xs-12 col-sm-6 col-md-3">
+                                                    <a href="#">
+                                                        <img src="https://via.placeholder.com/200"
+                                                             class="img-responsive product-img"/>
+                                                    </a>
+                                                    <div class="product-info">
+                                                        <h4>6 MAJICA MAYORAL</h4>
+                                                        <h5>100,00 TK</h5>
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- Controls -->
+                                        <a class="left carousel-control" href="#productSlider" data-slide="prev">
+                                            <span class="glyphicon glyphicon-chevron-left"></span>
+                                        </a>
+                                        <a class="right carousel-control" href="#productSlider" data-slide="next">
+                                            <span class="glyphicon glyphicon-chevron-right"></span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- jQuery -->
+                                <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+                                <!-- Bootstrap JS -->
+                                <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+
+
+                    </div>
+
+
+                </div>
+            </div>
+            <div>
+            </div>
+        </t>
+    </template>
+
+
+    <!--    webpage menu-->
+    <record id="web_menu_hostel_student" model="website.menu">
+        <field name="name">Hostel Student</field>
+        <field name="url">/student</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">55</field>
+    </record>
+
+</odoo>
+
+
+

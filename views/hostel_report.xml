@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_student_report" model="ir.actions.act_window">
+        <field name="name">student report</field>
+        <field name="res_model">student.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="hostel_student_report_form_view" model="ir.ui.view">
+        <field name='name'>hostel.student.report.form.view</field>
+        <field name='model'>student.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="room_id" widget="many2many_tags"/>
+                    <field name="student_id" widget="many2many_tags"/>
+
+                </group>
+                <footer>
+                    <button name="student_report" type="object" string="Print PDF" class="btn btn-primary"/>
+                    <button name="student_report_xlsx" type="object" string="Print xlsx" class="btn btn-primary"/>
+                    <button string="Cancel" class="btn-default" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_inherit" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.website.inherit</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="85"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="website" string="website" name="website">
+                    <block title="Bom" name="new_hiring_setting_container">
+                        <setting class="m-5 " id="product" string="Bill of metiral show in cart" help="">
+                            <group>
+                                <field name="product_ids" widget="many2many_tags" class="text-center"/>
+                            </group>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <template id="product_ribbons" inherit_id="website_sale.product">
+        <xpath expr="//div[@id='o_wsale_cta_wrapper']" position="inside">
+            <div class="some  p-1">
+            </div>
+              <div class="border  text-center  rounded-3">
+                    <p class="mt-2 mb-1" style="width: 2.63in; font-size: 11px;">Product Components</p>
+                    <div class="some1">
+                    </div>
+                </div>
+        </xpath>
+    </template>
+
+
+    <template id="external_custom_field" inherit_id="website_sale.cart_lines">
+        <xpath expr="//div[@class='flex-grow-1']" position="after">
+            <t t-if="request.env['mrp.bom.line'].search([('bom_id','=',line.product_id.bom_ids.id)])">
+                <div class="border  text-center p-1 rounded-3" style="margin-right: 60px; ">
+                    <p class="mb-0" style="width: 2.63in; font-size: 11px;">Product Components</p>
+                    <t t-foreach="request.env['mrp.bom.line'].search([('bom_id','=',line.product_id.bom_ids.id)])"
+                       t-as="obj">
+                        <span style="width: 2.63in; font-size: 11px;" t-esc="obj.display_name"/>
+                        <span style="width: 2.63in; font-size: 11px;">Qty</span>
+                        <span style="width: 3.63in; font-size: 12px;" t-esc="obj.product_qty"/>
+                        <br></br>
+                    </t>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_report_leave_request" model="ir.actions.report">
+        <field name="name">Leave request report</field>
+        <field name="model">hostel.leave</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hostel_management.leave_request_report_template</field>
+        <field name="report_file">hostel_management.leave_request_report_template</field>
+        <field name="print_report_name">'leave report'</field>
+        <field name="binding_model_id" ref=""/>
+        <field name="binding_type">report</field>
+
+    </record>
+
+
+    <template id="leave_request_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-if="not records">
+                    <h2>
+                        no dat
+                    </h2>
+
+                </t>
+                <t if="records">
+                    <div class="page">
+                        <h2 style="width:500px; margin: 0 auto;
+                                background: LightGray;
+                                text-align: center;">Leave Report
+                        </h2>
+                        <t t-if="records[0]['name'] and all(d['name'] == records[0]['name'] for d in records)">
+                            <h3>name:
+                                <t t-esc="records[0]['name']"/>
+                            </h3>
+                        </t>
+
+                        <t t-if="all(d['number'] == records[0]['number'] for d in records)">
+                            <h3>Room:
+                                <t t-esc="records[0]['number']"/>
+                            </h3>
+                        </t>
+                        <table class="table table-bordered" style="border: 1px solid black">
+                            <thead style="border: 1px solid black">
+                                <tr style="border: 1px solid black">
+                                    <th style="border: 1px solid black">No</th>
+                                    <t t-if="not all(d['name']==records[0]['name']for d in records)">
+                                        <th style="border: 1px solid black">Name</th>
+                                    </t>
+                                    <t t-if="not all(d['number']==records[0]['number']for d in records)">
+                                        <th style="border: 1px solid black">Room Number</th>
+                                    </t>
+                                    <th style="border: 1px solid black">Leave Date</th>
+                                    <th style="border: 1px solid black">Arrival Date</th>
+                                    <th style="border: 1px solid black">Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody style="border: 1px solid black">
+                                <t t-set="i" t-value="1"/>
+                                <t t-foreach="records" t-as="rec">
+                                    <tr style="border: 1px solid black">
+                                        <td style="border: 1px solid black">
+                                            <span t-esc="i"/>
+                                            <t t-set="i" t-value="i+1"/>
+                                        </td>
+                                        <t t-if="not all(d['name']==records[0]['name']for d in records)">
+                                            <td style="border: 1px solid black">
+                                                <t t-esc="rec['name']"/>
+                                            </td>
+                                        </t>
+                                        <t t-if="not all(d['number']==records[0]['number']for d in records)">
+                                            <td style="border: 1px solid black">
+                                                <t t-esc="rec['number']"/>
+                                            </td>
+                                        </t>
+
+                                        <td style="border: 1px solid black">
+                                            <t t-esc="rec['s_date']"/>
+                                        </td>
+                                        <td style="border: 1px solid black">
+                                            <t t-esc="rec['end_date']"/>
+                                        </td>
+                                        <td style="border: 1px solid black">
+                                            <t t-esc="rec['duration']"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+
+                </t>
+
+
+            </t>
+
+        </t>
+    </template>
+
+
+</odoo>
+

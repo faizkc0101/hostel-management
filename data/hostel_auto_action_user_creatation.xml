@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="server_action_create_user" model="ir.actions.server">
+        <field name="name">New server action for create user</field>
+        <field name="model_id" ref="hostel_management.model_hostel_student"/>
+        <field name="state">code</field>
+        <field name="code">
+            record.action_user_creation()
+        </field>
+    </record>
+
+    <record id="automated_pick_created_users" model="base.automation">
+        <field name="name">created student to user picking</field>
+        <field name="model_id" ref="hostel_management.model_hostel_student"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="action_server_ids" eval="[(4, ref('server_action_create_user'))]"/>
+    </record>
+</odoo>

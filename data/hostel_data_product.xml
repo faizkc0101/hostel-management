@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+     <record id="hostel_data_product_dat_record" model="product.product">
+        <field name="name">Hostel rent</field>
+        <field name="list_price">101</field>
+        <field name="type">service</field>
+    </record>
+</odoo>

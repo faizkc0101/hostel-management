@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--    group start-->
+    <record model="ir.module.category" id="hostel_management_access">
+        <field name="name">Hostel Management</field>
+    </record>
+
+    <record id="hostel_student_student_group" model="res.groups">
+        <field name="name">Student</field>
+        <field name="category_id" ref="hostel_management.hostel_management_access"/>
+    </record>
+    <record id="hostel_management_warden_group" model="res.groups">
+        <field name="name">Warden</field>
+        <field name="category_id" ref="hostel_management.hostel_management_access"/>
+    </record>
+    <record id="hostel_management_staff_group" model="res.groups">
+        <field name="name">Staff</field>
+        <field name="category_id" ref="hostel_management.hostel_management_access"/>
+    </record>
+    <!--    group end-->
+
+
+
+    <!--    multi company management start-->
+
+    <!--    room start-->
+    <record model="ir.rule" id="hostel_room_record_not_shared_multi_company_rule">
+        <field name="name">Non Shared Records:hostel room</field>
+        <field name="model_id" ref="hostel_management.model_hostel_room"/>
+        <field name="groups" eval="[(4, ref('hostel_management.hostel_student_student_group'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids),('student_id.partner_id','=',user.partner_id.id)]</field>
+    </record>
+    <record model="ir.rule" id="hostel_room_not_shared_multi_company_rule_warden">
+        <field name="name">non shared records hostel room warden</field>
+        <field name="model_id" ref="hostel_management.model_hostel_room"/>
+        <field name="groups" eval="[(4, ref('hostel_management.hostel_management_warden_group'))]"/>
+        <field name="domain_force">[]</field>
+    </record>
+    <!--    room end-->
+
+    <!--    student start-->
+    <record model="ir.rule" id="hostel_student_record_not_shared_multi_company_rule">
+        <field name="name">Non Shared Records:hostel student</field>
+        <field name="model_id" ref="hostel_management.model_hostel_student"/>
+        <field name="groups" eval="[(4, ref('hostel_management.hostel_student_student_group'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids),('partner_id','=',user.partner_id.id)]</field>
+    </record>
+    <record model="ir.rule" id="hostel_student_record_not_shared_multi_company_rule_warden">
+        <field name="name">Non Shared Records:hostel student warden</field>
+        <field name="model_id" ref="hostel_management.model_hostel_student"/>
+        <field name="groups" eval="[(4, ref('hostel_management.hostel_management_warden_group'))]"/>
+        <field name="domain_force">[]</field>
+    </record>
+    <!--    student end-->
+
+    <!--leave start-->
+    <record model="ir.rule" id="hostel_leave_record_not_shared_multi_company_rule">
+        <field name="name">Non Shared Records:hostel leave</field>
+        <field name="model_id" ref="hostel_management.model_hostel_leave"/>
+        <field name="groups" eval="[(4, ref('hostel_management.hostel_student_student_group'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids),('student_id.partner_id','=',user.partner_id.id)]</field>
+    </record>
+    <record model="ir.rule" id="hostel_leave_record_not_shared_multi_company_rule_warden">
+        <field name="name">Non Shared Records:hostel leave warden</field>
+        <field name="model_id" ref="hostel_management.model_hostel_leave"/>
+        <field name="groups" eval="[(4, ref('hostel_management.hostel_management_warden_group'))]"/>
+        <field name="domain_force">[]</field>
+    </record>
+    <!--leave end-->
+
+
+    <record model="ir.rule" id="hostel_facilities_record_not_shared_multi_company_rule">
+        <field name="name">Non Shared Records:hostel facilities</field>
+        <field name="model_id" ref="hostel_management.model_hostel_facilities"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+
+    <record model="ir.rule" id="hostel_cleaning_service_record_not_shared_multi_company_rule">
+        <field name="name">Non Shared Records:hostel cleaning service</field>
+        <field name="model_id" ref="hostel_management.model_hostel_cleaning_service"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <!--    multi company management end-->
+
+</odoo>
